@@ -88,24 +88,27 @@ This mirrors real-world category management work I've done in the FMCG sector �
 ## Repository structure
 
 
-**fmcg-sku-rationalization-analysis**/
+
+  fmcg-sku-rationalization-analysis/
+  ```
 ├── README.md
 ├── requirements.txt
 ├── data/
-│   └── FMCG\_2022\_2024.csv
+│   └── FMCG_2022_2024.csv
 ├── sql/
-│   └── sku\_performance\_queries.sql      # **Standalone SQL**: SKU summary, Pareto, category rollup, trend, stock risk
+│   └── sku_performance_queries.sql      # Standalone SQL: SKU summary, Pareto, category rollup, trend, stock risk
 ├── notebooks/
-│   └── sku\_analysis.py                  # **End-to-end Python script**: load --> SQL (via SQLite) --> Pareto --> charts
+│   └── sku_analysis.py                  # End-to-end Python script: load -> SQL (via SQLite) -> Pareto -> charts
 └── outputs/
-    ├── sku\_performance\_summary.csv
-    ├── pareto\_analysis.csv
-    ├── category\_rollup.csv
+    ├── sku_performance_summary.csv
+    ├── pareto_analysis.csv
+    ├── category_rollup.csv
     └── charts/
-        ├── pareto\_sku\_revenue.png
-        ├── category\_revenue.png
-        ├── monthly\_category\_trend.png
-        └── pareto\_segment\_distribution.png
+        ├── pareto_sku_revenue.png
+        ├── category_revenue.png
+        ├── monthly_category_trend.png
+        └── pareto_segment_distribution.png
+```
 
 
 
