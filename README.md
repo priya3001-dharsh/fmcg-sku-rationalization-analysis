@@ -1,15 +1,15 @@
-FMCG SKU Performance \& Category Rationalization Analysis
+**FMCG SKU Performance \& Category Rationalization Analysis**
 
 Identifying top-performing vs. slow-moving SKUs across an FMCG product portfolio using SQL and Python, applying the Pareto (80/20) principle to support data-driven category management decisions.
 
-Author: Priyadharshini Thennarasu | Data Analyst | SQL · Python · Power BI
+**Author**: Priyadharshini Thennarasu | Data Analyst | SQL · Python · Power BI
 
-Company: Alagu Murugan Modern Rice Mill(FMCG Industry) with over 90-100 employees with a capability of producing 20 Metric ton rice/day. 
+**Company**: Alagu Murugan Modern Rice Mill(FMCG Industry) with over 90-100 employees with a capability of producing 20 Metric ton rice/day. 
 [LinkedIn](https://www.linkedin.com/in/priyadharshini-thennarasu-5408b3392/) · [Email](mailto:b.priya4925@gmail.com)
 
 
 
-Business problem
+**1.Business problem**
 
 FMCG businesses typically carry far more SKUs than they need — many of them slow movers that tie up shelf space, inventory budget, and supply chain capacity without contributing meaningfully to revenue. This project answers a question every FMCG category manager faces that is Which SKUs are actually driving the business, and which ones are candidates for rationalization (discontinuation, repositioning, or promotional review)
 
@@ -17,15 +17,15 @@ This mirrors real-world category management work I've done in the FMCG sector �
 
 
 
-Dataset
+**2.Dataset**
 
-1.Source: [FMCG Daily Sales Data (2022–2024)](https://www.kaggle.com/datasets/beatafaron/fmcg-daily-sales-data-to-2022-2024) (Kaggle, synthetic but realistic FMCG transaction data)
-2.Size: 190,757 rows
-3,Coverage: 30 SKUs across 5 categories (Milk, Yogurt, ReadyMeal, Juice, SnackBar), 14 brands, 3 regions, 3 sales channels
-4.Period: January 2022 – December 2024
-5.Granularity: Daily transaction-level records (region × channel × SKU)
+**1.Source**: [FMCG Daily Sales Data (2022–2024)](https://www.kaggle.com/datasets/beatafaron/fmcg-daily-sales-data-to-2022-2024) (Kaggle, synthetic but realistic FMCG transaction data)
+**2.Size:** 190,757 rows
+**3,Coverage:** 30 SKUs across 5 categories (Milk, Yogurt, ReadyMeal, Juice, SnackBar), 14 brands, 3 regions, 3 sales channels
+**4.Period:** January 2022 – December 2024
+**5.Granularity:** Daily transaction-level records (region × channel × SKU)
 
-|Column|Description|
+**3.|Column|Description|**
 |-|-|
 |1.date|Transaction date|
 |2.sku's|Unique product code|
@@ -46,7 +46,7 @@ Revenue is derived as `price\_unit × units\_sold` (not a native column).
 
 
 
-Approach
+**4.Approach**
 
 1. Load \& validate — imported the CSV, checked for nulls/duplicates, confirmed date range and SKU/category counts (clean dataset, zero nulls)
 2. SKU-level aggregation — calculated total revenue, units sold, active selling days, average price, and % of units sold on promotion per SKU (SQL)
@@ -61,7 +61,7 @@ Approach
 
 
 
-## Key findings
+**5.Key findings**
 
 * **22 of 30 SKUs (73%) drive 80% of total revenue** — a textbook Pareto distribution, confirming a meaningful long tail exists in this portfolio.
 * **3 SKUs (MI-002, MI-011, MI-008 — all Milk)** sit in the bottom 5% of revenue contribution and are the clearest rationalization candidates.
@@ -71,7 +71,7 @@ Approach
 
 
 
-## Visuals
+**6.Visuals**
 
 |Pareto Analysis|Category Revenue|
 |-|-|
@@ -85,7 +85,7 @@ Approach
 
 
 
-## Repository structure
+## **7.Repository structure**
 
 
 **fmcg-sku-rationalization-analysis**/
@@ -108,38 +108,15 @@ Approach
         └── pareto\_segment\_distribution.png
 
 
-
-
-## How to run
-
-
-# 1. Clone the repo
-git clone https://github.com/<your-username>/fmcg-sku-rationalization-analysis.git
-cd fmcg-sku-rationalization-analysis
-
-# 2. Install dependencies
-pip install -r requirements.txt
-
-# 3. Run the analysis
-cd notebooks
-python sku\_analysis.py
-
-
-This will print the SKU performance summary, Pareto segmentation, and category rollup to the console, and save all chart PNGs to `outputs/charts/`.
-
-The SQL queries in `sql/sku\_performance\_queries.sql` can also be run independently against any SQLite/BigQuery/PostgreSQL database loaded with the same schema.
-
-
-
-## Tools used
+**8.Tools used**
 
 SQL | Python | pandas | matplotlib |seaborn | SQLite
 
 
 
-## About me
+**9.About me**
 
-I'm a Data Analyst with 3+ years of experience in SQL, Power BI, GA4, and data integrity/QA, with a background spanning FMCG, aquaculture, and food processing. I'm currently based in the UK and open to Data Analyst, Business Analyst, and Data Integrity roles.
+I'm a Data Analyst with **3+ years of experience** in SQL, Power BI, GA4, and data integrity/QA, with a background spanning FMCG, aquaculture, and food processing. I'm currently based in the UK and open to Data Analyst, Business Analyst, and Data Integrity roles.
 
-[LinkedIn](https://www.linkedin.com/in/priyadharshini-thennarasu-5408b3392/) · [Email](mailto:b.priya4925@gmail.com)
+**[LinkedIn]**(https://www.linkedin.com/in/priyadharshini-thennarasu-5408b3392/) | **[Email]**(mailto:b.priya4925@gmail.com)
 
