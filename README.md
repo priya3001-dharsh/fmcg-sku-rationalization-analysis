@@ -1,15 +1,15 @@
-# FMCG SKU Performance \& Category Rationalization Analysis
+FMCG SKU Performance \& Category Rationalization Analysis
 
 Identifying top-performing vs. slow-moving SKUs across an FMCG product portfolio using SQL and Python, applying the Pareto (80/20) principle to support data-driven category management decisions.
 
-**Author:** Priyadharshini Thennarasu | Data Analyst | SQL · Python · Power BI
+Author: Priyadharshini Thennarasu | Data Analyst | SQL · Python · Power BI
 
 Company: Alagu Murugan Modern Rice Mill(FMCG Industry) with over 90-100 employees with a capability of producing 20 Metric ton rice/day. 
 [LinkedIn](https://www.linkedin.com/in/priyadharshini-thennarasu-5408b3392/) · [Email](mailto:b.priya4925@gmail.com)
 
 
 
-## Business problem
+Business problem
 
 FMCG businesses typically carry far more SKUs than they need — many of them slow movers that tie up shelf space, inventory budget, and supply chain capacity without contributing meaningfully to revenue. This project answers a question every FMCG category manager faces that is Which SKUs are actually driving the business, and which ones are candidates for rationalization (discontinuation, repositioning, or promotional review)
 
@@ -17,13 +17,13 @@ This mirrors real-world category management work I've done in the FMCG sector �
 
 
 
-## Dataset
+Dataset
 
-* **Source:** [FMCG Daily Sales Data (2022–2024)](https://www.kaggle.com/datasets/beatafaron/fmcg-daily-sales-data-to-2022-2024) (Kaggle, synthetic but realistic FMCG transaction data)
-* **Size:** 190,757 rows
-* **Coverage:** 30 SKUs across 5 categories (Milk, Yogurt, ReadyMeal, Juice, SnackBar), 14 brands, 3 regions, 3 sales channels
-* **Period:** January 2022 – December 2024
-* **Granularity:** Daily transaction-level records (region × channel × SKU)
+1.Source: [FMCG Daily Sales Data (2022–2024)](https://www.kaggle.com/datasets/beatafaron/fmcg-daily-sales-data-to-2022-2024) (Kaggle, synthetic but realistic FMCG transaction data)
+2.Size: 190,757 rows
+3,Coverage: 30 SKUs across 5 categories (Milk, Yogurt, ReadyMeal, Juice, SnackBar), 14 brands, 3 regions, 3 sales channels
+4.Period: January 2022 – December 2024
+5.Granularity: Daily transaction-level records (region × channel × SKU)
 
 |Column|Description|
 |-|-|
@@ -42,15 +42,15 @@ This mirrors real-world category management work I've done in the FMCG sector �
 |13.delivered\_qty|Quantity delivered|
 |14.units\_sold|Quantity sold|
 
-&#x20;Revenue is derived as `price\_unit × units\_sold` (not a native column).
+Revenue is derived as `price\_unit × units\_sold` (not a native column).
 
 
 
-## Approach
+Approach
 
-1. **Load \& validate** — imported the CSV, checked for nulls/duplicates, confirmed date range and SKU/category counts (clean dataset, zero nulls)
-2. **SKU-level aggregation** — calculated total revenue, units sold, active selling days, average price, and % of units sold on promotion per SKU (SQL)
-3. **Pareto (80/20) analysis** — ranked SKUs by revenue, calculated cumulative contribution, and segmented into:
+1. Load \& validate — imported the CSV, checked for nulls/duplicates, confirmed date range and SKU/category counts (clean dataset, zero nulls)
+2. SKU-level aggregation — calculated total revenue, units sold, active selling days, average price, and % of units sold on promotion per SKU (SQL)
+3. Pareto (80/20) analysis — ranked SKUs by revenue, calculated cumulative contribution, and segmented into:
 
    * **Top performer (A):** SKUs making up the top 80% of revenue
    * **Mid performer (B):** Next 15% (80–95%)
@@ -94,9 +94,9 @@ This mirrors real-world category management work I've done in the FMCG sector �
 ├── data/
 │   └── FMCG\_2022\_2024.csv
 ├── sql/
-│   └── sku\_performance\_queries.sql      # **Standalone SQL**: SKU summary, Pareto, category rollup, trend, stock risk
+│   └── sku\_performance\_queries.sql     
 ├── notebooks/
-│   └── sku\_analysis.py                  # **End-to-end Python script**: load --> SQL (via SQLite) --> Pareto --> charts
+│   └── sku\_analysis.py                
 └── outputs/
     ├── sku\_performance\_summary.csv
     ├── pareto\_analysis.csv
@@ -123,7 +123,7 @@ pip install -r requirements.txt
 # 3. Run the analysis
 cd notebooks
 python sku\_analysis.py
-```
+
 
 This will print the SKU performance summary, Pareto segmentation, and category rollup to the console, and save all chart PNGs to `outputs/charts/`.
 
@@ -133,7 +133,7 @@ The SQL queries in `sql/sku\_performance\_queries.sql` can also be run independe
 
 ## Tools used
 
-&#x20;SQL | Python | pandas | matplotlib |seaborn | SQLite
+SQL | Python | pandas | matplotlib |seaborn | SQLite
 
 
 
